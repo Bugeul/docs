@@ -3,49 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>사전예약 개인정보 처리방침 · 부글부글</title>
-<meta name="robots" content="noindex">
+<title>개인정보 처리방침 · 부글부글</title>
+<meta name="description" content="부글부글 앱과 사전예약에서 어떤 정보를, 왜, 얼마나 보관하는지 안내해요.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top">
   <a href="./" class="brand" aria-label="부글부글 첫 화면"><img src="assets/logo.png" alt="부글부글" width="140" height="54"></a>
   <a href="./#reserve" class="top-cta">사전예약</a>
 </header>
 
-<main>
-<section class="doc">
-  <h1>사전예약 개인정보 처리방침</h1>
-  <p>부글부글은 출시 소식을 전하는 데 꼭 필요한 정보만 받아요. 실명, 전화번호, 고민 내용은 받지 않아요.</p>
+<main id="main">
+<article class="doc">
+  <h1>개인정보 처리방침</h1>
+  <p class="meta">시행일 2026년 12월 10일 · <a href="terms.html">이용약관 보기</a></p>
+  <p>부글부글(이하 "부글부글")은 이용자의 개인정보를 소중히 다루고, 「개인정보 보호법」 등 관련 법령을 지켜요. 이 방침은 부글부글 앱과 사전예약 웹사이트(bugeul.com)에 함께 적용돼요.</p>
 
-  <h2>무엇을, 왜, 얼마나</h2>
-  <table>
-    <tr><th>받는 정보</th><td>이메일 주소, 쓰는 폰 종류(아이폰/안드로이드), 베타테스트 참여 희망 여부, 광고성 정보 수신 동의 여부, 신청 일시</td></tr>
-    <tr><th>쓰는 곳</th><td>출시 안내, 사전예약 혜택(냄비집 첫 손님 칭호) 안내, 베타테스트 초대(희망한 분만), 이벤트·새 소식 안내(따로 동의한 분만)</td></tr>
-    <tr><th>보관 기간</th><td>출시 안내를 보낸 뒤 바로 지워요. 출시가 늦어지더라도 신청일로부터 1년이 지나면 자동으로 지워요.</td></tr>
-    <tr><th>동의하지 않으면</th><td>동의하지 않을 수 있어요. 다만 필수 항목에 동의하지 않으면 사전예약을 할 수 없어요. 선택 항목은 동의하지 않아도 예약돼요.</td></tr>
+  <nav class="toc" aria-label="목차">
+    <b>목차</b>
+    <ol>
+      <li><a href="#summary">한눈에 보기</a></li>
+      <li><a href="#items">처리하는 정보와 보관 기간</a></li>
+      <li><a href="#chat">부글이 대화는 이렇게 다뤄요</a></li>
+      <li><a href="#overseas">국외 이전(AI 서비스)</a></li>
+      <li><a href="#outsourcing">처리 위탁</a></li>
+      <li><a href="#destroy">파기</a></li>
+      <li><a href="#rights">이용자의 권리와 행사 방법</a></li>
+      <li><a href="#child">만 14세 미만</a></li>
+      <li><a href="#safety">안전하게 지키는 방법</a></li>
+      <li><a href="#auto">자동으로 수집하는 정보</a></li>
+      <li><a href="#contact">개인정보 보호책임자와 문의</a></li>
+      <li><a href="#waitlist">사전예약</a></li>
+      <li><a href="#change">방침 변경</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="summary">1. 한눈에 보기</h2>
+  <ul>
+    <li>실명, 전화번호, 주소는 받지 않아요. 앱에서는 자동으로 만든 별명으로만 활동해요.</li>
+    <li>이메일과 구글 계정 식별값은 되돌릴 수 없는 형태로 바꿔서 저장해요.</li>
+    <li>부글이와 나눈 대화는 암호화해서 보관하고, 마지막으로 말한 날부터 30일이 지나면 자동으로 지워요. 직접 지우면 바로 지워져요.</li>
+    <li>부글이 답장을 만들 때만 대화 내용이 AI 서비스(Anthropic, 미국)로 전달돼요. 이메일·출생 연도 같은 계정 정보는 보내지 않아요.</li>
+    <li>개인정보를 팔거나 광고에 쓰지 않아요.</li>
+  </ul>
+
+  <h2 id="items">2. 처리하는 정보와 보관 기간</h2>
+  <div class="table-wrap">
+  <table class="stack">
+    <thead><tr><th scope="col">언제</th><th scope="col">무엇을</th><th scope="col">왜</th><th scope="col">얼마나</th></tr></thead>
+    <tbody>
+      <tr><td data-label="언제">이메일로 가입</td><td data-label="무엇을">이메일(복원할 수 없는 형태로 변환), 비밀번호(암호화), 출생 연도</td><td data-label="왜">로그인, 만 14세 이상 확인</td><td data-label="얼마나">탈퇴 시 바로 삭제</td></tr>
+      <tr><td data-label="언제">구글로 가입</td><td data-label="무엇을">구글 계정 식별값(복원할 수 없는 형태로 변환), 출생 연도</td><td data-label="왜">로그인, 만 14세 이상 확인</td><td data-label="얼마나">탈퇴 시 바로 삭제</td></tr>
+      <tr><td data-label="언제">가입 없이 둘러보기</td><td data-label="무엇을">기기마다 새로 만드는 임시 식별값</td><td data-label="왜">읽기 전용 이용</td><td data-label="얼마나">앱을 지우면 다시 쓸 수 없어요</td></tr>
+      <tr><td data-label="언제">대화 전 동의</td><td data-label="무엇을">동의 항목과 시각</td><td data-label="왜">동의 여부 확인</td><td data-label="얼마나">탈퇴 시 바로 삭제</td></tr>
+      <tr><td data-label="언제">부글이와 대화</td><td data-label="무엇을">대화 내용(암호화)</td><td data-label="왜">부글이 답장, 사연 초안 만들기</td><td data-label="얼마나">마지막으로 말한 날부터 30일, 직접 지우면 바로</td></tr>
+      <tr><td data-label="언제">위기 신호 감지</td><td data-label="무엇을">감지 단계와 시각(대화 내용은 남기지 않음)</td><td data-label="왜">안전 안내 제공, 안전 기능 점검</td><td data-label="얼마나">90일</td></tr>
+      <tr><td data-label="언제">사연·댓글·공감</td><td data-label="무엇을">올린 글, 자동 별명, 공감 기록</td><td data-label="왜">커뮤니티 서비스</td><td data-label="얼마나">직접 삭제하거나 탈퇴하면 바로 삭제</td></tr>
+      <tr><td data-label="언제">포인트·알림</td><td data-label="무엇을">적립 내역, 알림 내역</td><td data-label="왜">포인트 적립, 소식 알림</td><td data-label="얼마나">탈퇴 시 바로 삭제</td></tr>
+      <tr><td data-label="언제">신고·차단</td><td data-label="무엇을">신고 사유와 내용, 차단 목록. 권리침해 신고는 회신용 연락처</td><td data-label="왜">운영 정책 위반 처리</td><td data-label="얼마나">신고는 접수일로부터 1년, 차단 목록은 탈퇴 시 삭제</td></tr>
+      <tr><td data-label="언제">사전예약(웹)</td><td data-label="무엇을">이메일, 쓰는 폰 종류, 베타·소식 수신 여부</td><td data-label="왜">출시 안내, 베타 초대</td><td data-label="얼마나"><a href="#waitlist">12번</a> 참고</td></tr>
+    </tbody>
   </table>
+  </div>
+  <p>탈퇴하면 위 정보를 지우고, 같은 계정이 다시 쓰이지 않도록 회원번호·가입일·탈퇴 상태만 남겨요. 이 기록으로는 누구인지 알 수 없어요. 법령에서 따로 보관을 요구하는 경우에는 그 기간 동안만 분리해서 보관해요.</p>
 
-  <h2>나이 확인</h2>
-  <p>만 14세 미만은 법정대리인 동의가 필요해서 사전예약을 받지 않아요. 신청할 때 만 14세 이상인지 확인만 하고, 생년월일은 받지 않아요.</p>
+  <h2 id="chat">3. 부글이 대화는 이렇게 다뤄요</h2>
+  <ul>
+    <li>대화마다 따로 만든 열쇠로 암호화해서 저장해요. 관리 화면에서도 대화 원문은 보이지 않아요.</li>
+    <li>대화로 사연을 만들면, AI가 이름·회사·장소처럼 누군지 짐작할 수 있는 부분을 빼고 순한맛으로 다듬은 글만 공개돼요. 공개 전에 직접 확인하고 고칠 수 있어요.</li>
+    <li>생명이나 안전이 걱정되는 말이 보이면 도움받을 수 있는 곳을 안내해요. 이때 남기는 건 감지 단계와 시각뿐이에요.</li>
+    <li>"대화 지우기"를 누르면 원문과 암호화 열쇠가 바로 지워져요. 이미 공개한 사연은 따로 삭제할 수 있어요.</li>
+  </ul>
 
-  <h2>다른 곳에 주지 않아요</h2>
-  <p>받은 정보는 다른 회사나 사람에게 주지 않아요. 안내 메일 발송을 다른 업체에 맡기게 되면 업체 이름과 맡기는 일을 이 페이지에 먼저 알려 드려요.</p>
+  <h2 id="overseas">4. 국외 이전(AI 서비스)</h2>
+  <p>부글이 답장, 사연 다듬기, 댓글 점검을 위해 아래와 같이 개인정보를 국외로 보내요. 동의하지 않으면 부글이와 대화하는 기능만 쓸 수 없고, 다른 기능은 그대로 쓸 수 있어요.</p>
+  <div class="table-wrap">
+  <table>
+    <tbody>
+      <tr><th scope="row">받는 곳</th><td>Anthropic, PBC (privacy@anthropic.com)</td></tr>
+      <tr><th scope="row">나라</th><td>미국</td></tr>
+      <tr><th scope="row">보내는 정보</th><td>대화 내용, 사연 초안과 사연 글, 댓글 글. 이메일·출생 연도 같은 계정 정보는 보내지 않아요.</td></tr>
+      <tr><th scope="row">언제, 어떻게</th><td>대화하거나 사연·댓글을 올릴 때마다 암호화된 통신(HTTPS)으로 보내요.</td></tr>
+      <tr><th scope="row">목적</th><td>부글이 답장 만들기, 사연을 순한맛으로 다듬기, 개인정보·욕설이 담긴 글 걸러내기</td></tr>
+      <tr><th scope="row">받는 곳의 보관</th><td>Anthropic의 상업용 서비스 정책에 따라 짧은 기간 보관한 뒤 지워요. AI 학습에는 쓰지 않아요.</td></tr>
+    </tbody>
+  </table>
+  </div>
 
-  <h2>방문 통계</h2>
-  <p>몇 명이 다녀갔는지 날짜별 숫자만 세요. 누가 왔는지 알아볼 수 있는 정보는 저장하지 않아요. 같은 날 두 번 세지 않도록 브라우저에 오늘 날짜만 적어 둬요.</p>
+  <h2 id="outsourcing">5. 처리 위탁</h2>
+  <ul>
+    <li><b>Anthropic, PBC</b>: AI 답장·글 다듬기 (4번 참고)</li>
+    <li><b>Google LLC</b>: 구글 계정 로그인 확인</li>
+    <li><b>Cloudflare, Inc.</b>: 웹사이트 전달, 사전예약 신청 저장</li>
+    <li><b>GitHub, Inc.</b>: 웹사이트 호스팅</li>
+  </ul>
+  <p>앱 서버를 둘 회사가 정해지면 이곳에 먼저 알려 드려요. 법령에 따른 경우가 아니면 개인정보를 다른 곳에 제공하지 않아요.</p>
 
-  <h2>지우는 방법</h2>
-  <p>보관 기간이 끝나면 데이터베이스에서 바로 지워요. 직접 지우고 싶으면 아래에서 언제든 예약을 취소할 수 있어요. 취소하면 그 즉시 정보가 지워져요.</p>
+  <h2 id="destroy">6. 파기</h2>
+  <p>보관 기간이 끝나거나 목적을 다 이룬 정보는 바로 지워요. 데이터베이스에 있는 정보는 되살릴 수 없는 방법으로 지우고, 대화는 암호화 열쇠까지 함께 지워요.</p>
 
-  <h2>문의</h2>
-  <p>열람·정정·삭제 요청이나 궁금한 점은 <a href="mailto:bugeul@bugeul.com">bugeul@bugeul.com</a>으로 보내 주세요. 개인정보 보호책임자: 부글부글 운영자</p>
-  <p>이 방침은 2026년 12월 10일부터 적용해요.</p>
+  <h2 id="rights">7. 이용자의 권리와 행사 방법</h2>
+  <p>언제든 내 정보를 보거나, 고치거나, 지우거나, 처리를 멈춰 달라고 요청할 수 있어요.</p>
+  <ul>
+    <li>앱에서 바로: 대화 지우기, 사연·댓글 삭제, 마이 &gt; 탈퇴</li>
+    <li>메일로: <a href="mailto:bugeul@bugeul.com">bugeul@bugeul.com</a>. 받은 날부터 10일 안에 처리 결과를 알려 드려요.</li>
+    <li>법정대리인이나 위임받은 사람도 요청할 수 있어요.</li>
+  </ul>
 
-  <h2 id="cancel">사전예약 취소</h2>
-  <form class="form" id="cancel-form">
+  <h2 id="child">8. 만 14세 미만</h2>
+  <p>만 14세 미만은 법정대리인 동의가 필요해서 가입과 사전예약을 받지 않아요. 가입할 때 출생 연도로 확인해요.</p>
+
+  <h2 id="safety">9. 안전하게 지키는 방법</h2>
+  <ul>
+    <li>대화 내용 암호화(AES-GCM), 비밀번호 단방향 암호화, 이메일·구글 식별값 변환 저장</li>
+    <li>모든 통신 암호화(HTTPS)</li>
+    <li>관리 기능은 별도 인증으로만 접근하고, 관리 작업은 기록으로 남겨요.</li>
+    <li>개인정보를 다루는 사람을 최소한으로 둬요.</li>
+  </ul>
+
+  <h2 id="auto">10. 자동으로 수집하는 정보</h2>
+  <p>앱은 광고 추적이나 쿠키를 쓰지 않아요. 남용을 막기 위해 접속 주소(IP)를 잠깐 확인하지만 저장하지 않아요. 웹사이트는 같은 날 방문을 두 번 세지 않도록 브라우저에 오늘 날짜만 적어 두고, 방문 수는 날짜별 숫자로만 남겨요. 웹사이트를 전달하는 Cloudflare와 GitHub에 일반적인 접속 기록이 남을 수 있어요.</p>
+
+  <h2 id="contact">11. 개인정보 보호책임자와 문의</h2>
+  <ul>
+    <li>개인정보 보호책임자: 부글부글 운영자</li>
+    <li>연락처: <a href="mailto:bugeul@bugeul.com">bugeul@bugeul.com</a></li>
+  </ul>
+  <p>개인정보 침해로 도움이 필요하면 아래 기관에 문의할 수 있어요.</p>
+  <ul>
+    <li>개인정보침해 신고센터: (국번 없이) 118, privacy.kisa.or.kr</li>
+    <li>개인정보 분쟁조정위원회: 1833-6972, www.kopico.go.kr</li>
+    <li>대검찰청: (국번 없이) 1301, www.spo.go.kr</li>
+    <li>경찰청: (국번 없이) 182, ecrm.police.go.kr</li>
+  </ul>
+
+  <h2 id="waitlist">12. 사전예약</h2>
+  <div class="table-wrap">
+  <table>
+    <tbody>
+      <tr><th scope="row">받는 정보</th><td>이메일 주소, 쓰는 폰 종류(아이폰/안드로이드), 베타테스트 참여 희망 여부, 광고성 정보 수신 동의 여부, 신청 일시</td></tr>
+      <tr><th scope="row">쓰는 곳</th><td>출시 안내, 사전예약 혜택 안내, 베타테스트 초대(희망한 분만), 이벤트·새 소식 안내(따로 동의한 분만)</td></tr>
+      <tr><th scope="row">보관 기간</th><td>출시 안내를 보낸 뒤 바로 지워요. 출시가 늦어져도 신청일로부터 1년이 지나면 자동으로 지워요.</td></tr>
+      <tr><th scope="row">동의하지 않으면</th><td>필수 항목에 동의하지 않으면 사전예약을 할 수 없어요. 선택 항목은 동의하지 않아도 예약돼요.</td></tr>
+      <tr><th scope="row">나이 확인</th><td>만 14세 이상인지 확인만 하고, 생년월일은 받지 않아요.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="cancel">사전예약 취소</h3>
+  <p>예약한 이메일을 넣으면 그 자리에서 정보가 지워져요.</p>
+  <form class="form" id="cancel-form" novalidate>
     <label class="field">
       <span>예약한 이메일</span>
       <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
@@ -53,10 +163,19 @@
     <p class="error" id="cancel-msg" role="status" hidden></p>
     <button class="btn ghost wide" type="submit">예약 취소하고 정보 지우기</button>
   </form>
-</section>
+
+  <h2 id="change">13. 방침 변경</h2>
+  <p>이 방침을 바꾸면 시행 7일 전(이용자에게 불리한 변경은 30일 전)부터 앱과 이 페이지에 알려 드려요.</p>
+  <p class="meta">공고일 2026년 12월 10일 · 시행일 2026년 12월 10일</p>
+</article>
 </main>
 
 <footer class="foot">
+  <nav aria-label="바닥 메뉴">
+    <a href="terms.html">이용약관</a>
+    <a href="privacy.html">개인정보 처리방침</a>
+    <a href="mailto:bugeul@bugeul.com">bugeul@bugeul.com</a>
+  </nav>
   <p>© 2026 부글부글</p>
 </footer>
 
@@ -64,27 +183,28 @@
   // 같은 주소로 예약이 있었는지는 알려 주지 않는다(남의 예약 여부가 드러나지 않게).
   const base = document.documentElement.dataset.api;
   const live = !!base || ['localhost', '127.0.0.1'].includes(location.hostname);
+  const form = document.getElementById('cancel-form');
   if (!live) {
-    const b = document.querySelector('#cancel-form button');
+    const b = form.querySelector('button');
     b.disabled = true;
     b.textContent = '사전예약이 열리면 쓸 수 있어요';
   }
-  document.getElementById('cancel-form').onsubmit = async (e) => {
+  form.onsubmit = async (e) => {
     e.preventDefault();
     if (!live) return;
     const msg = document.getElementById('cancel-msg');
-    const email = e.target.elements.email.value.trim();
+    const email = form.elements.email.value.trim();
     msg.hidden = false;
-    msg.style.color = '';
+    msg.classList.remove('ok');
     try {
       const res = await fetch((base || '') + '/api/v1/public/waitlist/cancel', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.message || '잠깐 문제가 생겼어요. 조금 뒤에 다시 해 주세요.');
-      msg.style.color = '#2B2622';
+      msg.classList.add('ok');
       msg.textContent = '처리했어요. 이 주소로 예약이 있었다면 지금 지워졌어요.';
-      e.target.reset();
+      form.reset();
     } catch (err) {
       msg.textContent = err.message.startsWith('Failed') ? '연결이 잠깐 끊겼어요. 다시 해 주세요.' : err.message;
     }

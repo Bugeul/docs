@@ -20,6 +20,7 @@
 <link rel="preload" as="image" href="assets/idle.webp">
 </head>
 <body>
+<a class="skip" href="#taste">본문으로 건너뛰기</a>
 
 <header class="top">
   <a href="#" class="brand" aria-label="부글부글"><img src="assets/logo.png" alt="부글부글" width="140" height="54"></a>
@@ -122,10 +123,12 @@
       <div class="checks">
         <label class="check"><input type="checkbox" id="all"><span><b>모두 동의</b></span></label>
         <label class="check"><input type="checkbox" name="age14" required><span><em>필수</em> 만 14세 이상이에요</span></label>
-        <label class="check"><input type="checkbox" name="privacy" required><span><em>필수</em> 개인정보 수집·이용에 동의해요</span>
-          <button type="button" class="more" data-toggle="privacy-box">보기</button></label>
+        <div class="check-row">
+          <label class="check"><input type="checkbox" name="privacy" required><span><em>필수</em> 개인정보 수집·이용에 동의해요</span></label>
+          <button type="button" class="more" data-toggle="privacy-box" aria-expanded="false" aria-controls="privacy-box">내용 보기</button>
+        </div>
         <div class="fine" id="privacy-box" hidden>
-          이메일·쓰는 폰 종류·베타 참여 희망 여부를 받아 출시 안내와 베타 초대에만 써요. 출시 안내를 보내면 바로 지우고, 늦어도 신청일로부터 1년 뒤에는 지워요. 동의하지 않을 수 있지만 그러면 사전예약이 안 돼요. <a href="privacy.html">자세히</a>
+          이메일·쓰는 폰 종류·베타 참여 희망 여부를 받아 출시 안내와 베타 초대에만 써요. 출시 안내를 보내면 바로 지우고, 늦어도 신청일로부터 1년 뒤에는 지워요. 동의하지 않을 수 있지만 그러면 사전예약이 안 돼요. <a href="privacy.html#waitlist">자세히</a>
         </div>
         <label class="check"><input type="checkbox" name="beta"><span><em class="opt">선택</em> 출시 전 베타테스트에도 참여하고 싶어요</span></label>
         <label class="check"><input type="checkbox" name="marketing"><span><em class="opt">선택</em> 이벤트·새 소식도 메일로 받을래요 (광고성 정보)</span></label>
@@ -148,8 +151,9 @@
 
 <footer class="foot">
   <img src="assets/logo.png" alt="부글부글" width="112" height="43">
-  <nav>
-    <a href="privacy.html">사전예약 개인정보 처리방침</a>
+  <nav aria-label="바닥 메뉴">
+    <a href="terms.html">이용약관</a>
+    <a href="privacy.html">개인정보 처리방침</a>
     <a href="privacy.html#cancel">예약 취소</a>
     <a href="mailto:bugeul@bugeul.com">bugeul@bugeul.com</a>
   </nav>

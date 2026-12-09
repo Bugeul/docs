@@ -228,7 +228,8 @@
       e.preventDefault();
       const box = $(b.dataset.toggle);
       box.hidden = !box.hidden;
-      b.textContent = box.hidden ? '보기' : '접기';
+      b.textContent = box.hidden ? '내용 보기' : '접기';
+      b.setAttribute('aria-expanded', String(!box.hidden));
     };
   });
 
