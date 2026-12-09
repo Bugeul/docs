@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사전예약 개인정보 처리방침 · 부글부글</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="./" class="brand" aria-label="부글부글 첫 화면"><img src="assets/logo.png" alt="부글부글" width="140" height="54"></a>
+  <a href="./#reserve" class="top-cta">사전예약</a>
+</header>
+
+<main>
+<section class="doc">
+  <h1>사전예약 개인정보 처리방침</h1>
+  <p>부글부글은 출시 소식을 전하는 데 꼭 필요한 정보만 받아요. 실명, 전화번호, 고민 내용은 받지 않아요.</p>
+
+  <h2>무엇을, 왜, 얼마나</h2>
+  <table>
+    <tr><th>받는 정보</th><td>이메일 주소, 쓰는 폰 종류(아이폰/안드로이드), 베타테스트 참여 희망 여부, 광고성 정보 수신 동의 여부, 신청 일시</td></tr>
+    <tr><th>쓰는 곳</th><td>출시 안내, 사전예약 혜택(냄비집 첫 손님 칭호) 안내, 베타테스트 초대(희망한 분만), 이벤트·새 소식 안내(따로 동의한 분만)</td></tr>
+    <tr><th>보관 기간</th><td>출시 안내를 보낸 뒤 바로 지워요. 출시가 늦어지더라도 신청일로부터 1년이 지나면 자동으로 지워요.</td></tr>
+    <tr><th>동의하지 않으면</th><td>동의하지 않을 수 있어요. 다만 필수 항목에 동의하지 않으면 사전예약을 할 수 없어요. 선택 항목은 동의하지 않아도 예약돼요.</td></tr>
+  </table>
+
+  <h2>나이 확인</h2>
+  <p>만 14세 미만은 법정대리인 동의가 필요해서 사전예약을 받지 않아요. 신청할 때 만 14세 이상인지 확인만 하고, 생년월일은 받지 않아요.</p>
+
+  <h2>다른 곳에 주지 않아요</h2>
+  <p>받은 정보는 다른 회사나 사람에게 주지 않아요. 안내 메일 발송을 다른 업체에 맡기게 되면 업체 이름과 맡기는 일을 이 페이지에 먼저 알려 드려요.</p>
+
+  <h2>방문 통계</h2>
+  <p>몇 명이 다녀갔는지 날짜별 숫자만 세요. 누가 왔는지 알아볼 수 있는 정보는 저장하지 않아요. 같은 날 두 번 세지 않도록 브라우저에 오늘 날짜만 적어 둬요.</p>
+
+  <h2>지우는 방법</h2>
+  <p>보관 기간이 끝나면 데이터베이스에서 바로 지워요. 직접 지우고 싶으면 아래에서 언제든 예약을 취소할 수 있어요. 취소하면 그 즉시 정보가 지워져요.</p>
+
+  <h2>문의</h2>
+  <p>열람·정정·삭제 요청이나 궁금한 점은 <a href="mailto:bugeul@bugeul.com">bugeul@bugeul.com</a>으로 보내 주세요. 개인정보 보호책임자: 부글부글 운영자</p>
+  <p>이 방침은 2026년 12월 10일부터 적용해요.</p>
+
+  <h2 id="cancel">사전예약 취소</h2>
+  <form class="form" id="cancel-form">
+    <label class="field">
+      <span>예약한 이메일</span>
+      <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+    </label>
+    <p class="error" id="cancel-msg" role="status" hidden></p>
+    <button class="btn ghost wide" type="submit">예약 취소하고 정보 지우기</button>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <p>© 2026 부글부글</p>
+</footer>
+
+<script>
+  // 같은 주소로 예약이 있었는지는 알려 주지 않는다(남의 예약 여부가 드러나지 않게).
+  const base = document.documentElement.dataset.api;
+  const live = !!base || ['localhost', '127.0.0.1'].includes(location.hostname);
+  if (!live) {
+    const b = document.querySelector('#cancel-form button');
+    b.disabled = true;
+    b.textContent = '사전예약이 열리면 쓸 수 있어요';
+  }
+  document.getElementById('cancel-form').onsubmit = async (e) => {
+    e.preventDefault();
+    if (!live) return;
+    const msg = document.getElementById('cancel-msg');
+    const email = e.target.elements.email.value.trim();
+    msg.hidden = false;
+    msg.style.color = '';
+    try {
+      const res = await fetch((base || '') + '/api/v1/public/waitlist/cancel', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.message || '잠깐 문제가 생겼어요. 조금 뒤에 다시 해 주세요.');
+      msg.style.color = '#2B2622';
+      msg.textContent = '처리했어요. 이 주소로 예약이 있었다면 지금 지워졌어요.';
+      e.target.reset();
+    } catch (err) {
+      msg.textContent = err.message.startsWith('Failed') ? '연결이 잠깐 끊겼어요. 다시 해 주세요.' : err.message;
+    }
+  };
+</script>
+</body>
+</html>

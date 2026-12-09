@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부글부글 · 속이 부글부글 끓는 날</title>
+<meta name="description" content="누구에게도 말하지 못했던 이야기, 오늘은 부글이에게 털어놓고 가. 골목 냄비집 부글부글이 곧 문을 열어요.">
+<meta name="theme-color" content="#FBF7EE">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bugeul.com/">
+<meta property="og:title" content="부글부글 · 냄비집 가오픈">
+<meta property="og:description" content="속이 부글부글 끓는 날, 부글이에게 털어놓고 가. 첫 손님을 모집하고 있어요.">
+<meta property="og:image" content="https://bugeul.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/idle.webp">
+</head>
+<body>
+
+<header class="top">
+  <a href="#" class="brand" aria-label="부글부글"><img src="assets/logo.png" alt="부글부글" width="140" height="54"></a>
+  <span class="soon">COMING SOON</span>
+  <a href="#reserve" class="top-cta">사전예약</a>
+</header>
+
+<main>
+  <!-- 첫 화면: 가게 앞에서 부글이가 맞아 준다 -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">골목 냄비집 · 가오픈</p>
+      <h1>속이 부글부글<br>끓는 날, <em>부글부글.</em></h1>
+      <p class="lead">누구에게도 말하지 못했던 이야기.<br>오늘은 부글이에게 털어놓고 가.</p>
+      <div class="hero-actions">
+        <a href="#reserve" class="btn primary">우리 냄비집 첫 손님 되기</a>
+        <a href="#taste" class="btn ghost">부글이랑 먼저 얘기해 보기</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="shop" src="assets/shop.webp" alt="" width="874" height="723">
+      <div class="hero-bubble" id="hero-bubble">왔어? 앉아.<br>오늘 무슨 일 있었는데.</div>
+      <button class="hero-pot" id="hero-pot" type="button" aria-label="부글이 건드려 보기">
+        <img src="assets/idle.webp" alt="" width="280" height="280">
+      </button>
+    </div>
+  </section>
+
+  <!-- 가오픈 맛보기: 미리 써 둔 대화로 부글이 반응을 체험 -->
+  <section id="taste" class="taste">
+    <div class="section-head">
+      <p class="eyebrow">가오픈 맛보기</p>
+      <h2>부글이는 네 얘기를 듣다가<br>너 대신 뚜껑이 들썩여.</h2>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="chat-top">
+        <img src="assets/favicon.png" alt="" width="28" height="28">
+        <b>부글이</b>
+        <span class="tag">출시 전 예시 대화</span>
+        <button class="reset" id="reset" type="button" hidden>처음부터</button>
+      </div>
+      <div class="stage">
+        <img id="pot" src="assets/idle.webp" alt="부글이" width="280" height="280">
+        <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="choices" id="choices"></div>
+    </div>
+    <p class="note">미리 써 둔 예시 대화예요. 앱에서는 어떤 얘기든 자유롭게 할 수 있어요.</p>
+  </section>
+
+  <!-- 무엇을 하는 곳인지 세 줄로 -->
+  <section class="how">
+    <div class="section-head">
+      <p class="eyebrow">냄비집 차림표</p>
+      <h2>털고, 담고, 나누면 끝.</h2>
+    </div>
+    <ol class="menu">
+      <li>
+        <img src="assets/rage.webp" alt="" width="120" height="120" loading="lazy">
+        <div><b>1. 털어놓기</b><p>짜증 난 일, 서운한 일 그냥 말해. 부글이가 같이 화내 주고 끝까지 들어 줘.</p></div>
+      </li>
+      <li>
+        <img src="assets/bowl.webp" alt="" width="120" height="120" loading="lazy">
+        <div><b>2. 사연 한 그릇</b><p>털어놓은 얘기를 순한맛으로 다듬어서 익명 사연 한 그릇으로 담아 줘.</p></div>
+      </li>
+      <li>
+        <img src="assets/ladle.webp" alt="" width="120" height="120" loading="lazy">
+        <div><b>3. 나도 그래</b><p>비슷한 일 겪은 사람들이 "나도 그래" 한 국자씩 얹어 줘. 혼자가 아니란 걸 알게 돼.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 사전예약 -->
+  <section id="reserve" class="reserve">
+    <div class="perk">
+      <img src="assets/first_guest.webp" alt="냄비집 첫 손님 배지" width="208" height="256" loading="lazy">
+      <div>
+        <p class="eyebrow">사전예약 혜택</p>
+        <h2>냄비집 첫 손님</h2>
+        <p>문 열기 전에 와 준 손님에게만 주는 칭호예요. 앱 프로필에 계속 달려 있어요.</p>
+      </div>
+    </div>
+
+    <form id="form" class="form" novalidate>
+      <h3>곧 문 열어요. 제일 먼저 불러 줄게.</h3>
+      <label class="field">
+        <span>이메일</span>
+        <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+      </label>
+      <fieldset class="field">
+        <legend>쓰는 폰</legend>
+        <div class="seg">
+          <label><input type="radio" name="platform" value="IOS" required><span>아이폰</span></label>
+          <label><input type="radio" name="platform" value="ANDROID"><span>안드로이드</span></label>
+        </div>
+      </fieldset>
+
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="all"><span><b>모두 동의</b></span></label>
+        <label class="check"><input type="checkbox" name="age14" required><span><em>필수</em> 만 14세 이상이에요</span></label>
+        <label class="check"><input type="checkbox" name="privacy" required><span><em>필수</em> 개인정보 수집·이용에 동의해요</span>
+          <button type="button" class="more" data-toggle="privacy-box">보기</button></label>
+        <div class="fine" id="privacy-box" hidden>
+          이메일·쓰는 폰 종류·베타 참여 희망 여부를 받아 출시 안내와 베타 초대에만 써요. 출시 안내를 보내면 바로 지우고, 늦어도 신청일로부터 1년 뒤에는 지워요. 동의하지 않을 수 있지만 그러면 사전예약이 안 돼요. <a href="privacy.html">자세히</a>
+        </div>
+        <label class="check"><input type="checkbox" name="beta"><span><em class="opt">선택</em> 출시 전 베타테스트에도 참여하고 싶어요</span></label>
+        <label class="check"><input type="checkbox" name="marketing"><span><em class="opt">선택</em> 이벤트·새 소식도 메일로 받을래요 (광고성 정보)</span></label>
+      </div>
+
+      <p class="error" id="error" role="alert" hidden></p>
+      <button class="btn primary wide" type="submit" id="submit">첫 손님으로 예약하기</button>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <img src="assets/clap.webp" alt="" width="200" height="200">
+      <h3>예약 완료! 문 열면 제일 먼저 부를게.</h3>
+      <p>속 끓이는 친구가 있다면 같이 와. 자리 넉넉해.</p>
+      <button class="btn ghost" type="button" id="share">친구한테 알려 주기</button>
+    </div>
+  </section>
+</main>
+
+<a href="#reserve" class="dock" id="dock">첫 손님으로 예약하기</a>
+
+<footer class="foot">
+  <img src="assets/logo.png" alt="부글부글" width="112" height="43">
+  <nav>
+    <a href="privacy.html">사전예약 개인정보 처리방침</a>
+    <a href="privacy.html#cancel">예약 취소</a>
+    <a href="mailto:bugeul@bugeul.com">bugeul@bugeul.com</a>
+  </nav>
+  <p class="help">혼자 버티기 힘든 날엔 자살예방 상담전화 109 (24시간)</p>
+  <p>© 2026 부글부글</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
