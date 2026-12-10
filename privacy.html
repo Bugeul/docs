@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-api="https://api.bugeul.com">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -181,8 +181,9 @@
 
 <script>
   // 같은 주소로 예약이 있었는지는 알려 주지 않는다(남의 예약 여부가 드러나지 않게).
-  const base = document.documentElement.dataset.api;
-  const live = !!base || ['localhost', '127.0.0.1'].includes(location.hostname);
+  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const base = local ? '' : document.documentElement.dataset.api;
+  const live = !!base || local;
   const form = document.getElementById('cancel-form');
   if (!live) {
     const b = form.querySelector('button');

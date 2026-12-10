@@ -1,9 +1,10 @@
 // 부글부글 가오픈 페이지. 맛보기 대화는 미리 써 둔 대본이고 AI를 부르지 않는다.
 (() => {
-  // 신청을 받을 API가 정해지면 <html data-api="https://…">에 넣는다. 그 전(GitHub Pages 미리보기)에는
-  // 예약 버튼을 '곧 열려요'로 두고 아무것도 보내지 않는다. 내 컴퓨터(localhost)에서는 같은 서버로 보낸다.
-  const base = document.documentElement.dataset.api;
-  const LIVE = !!base || ['localhost', '127.0.0.1'].includes(location.hostname);
+  // 신청은 <html data-api="https://…">의 주소(Cloudflare Worker)로 보낸다. data-api가 없으면 예약 버튼을
+  // '곧 열려요'로 두고 아무것도 보내지 않는다. 내 컴퓨터(localhost)에서는 운영 대신 같은 서버로 보낸다.
+  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const base = local ? '' : document.documentElement.dataset.api;
+  const LIVE = !!base || local;
   const API = (base || '') + '/api/v1/public';
   const $ = (id) => document.getElementById(id);
 
@@ -21,6 +22,8 @@
     }).catch(() => {});
   }
   count('visit');
+  // 인스타 프로필 링크(?from=ig)로 온 방문은 따로 센다. 누가 왔는지는 남기지 않는다.
+  if (new URLSearchParams(location.search).get('from') === 'ig') count('visit_ig');
 
   // ── 맛보기 대본 ──
   // 각 단계는 고를 말 두 개, 고르면 부글이 상태(그림)와 한마디.
