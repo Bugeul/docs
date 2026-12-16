@@ -60,7 +60,7 @@
       <tr><td data-label="언제">가입 없이 둘러보기</td><td data-label="무엇을">기기마다 새로 만드는 임시 식별값</td><td data-label="왜">읽기 전용 이용</td><td data-label="얼마나">앱을 지우면 다시 쓸 수 없어요</td></tr>
       <tr><td data-label="언제">대화 전 동의</td><td data-label="무엇을">동의 항목과 시각</td><td data-label="왜">동의 여부 확인</td><td data-label="얼마나">탈퇴 시 바로 삭제</td></tr>
       <tr><td data-label="언제">부글이와 대화</td><td data-label="무엇을">대화 내용(암호화)</td><td data-label="왜">부글이 답장, 사연 초안 만들기</td><td data-label="얼마나">마지막으로 말한 날부터 30일, 직접 지우면 바로</td></tr>
-      <tr><td data-label="언제">위기 신호 감지</td><td data-label="무엇을">감지 단계와 시각(대화 내용은 남기지 않음)</td><td data-label="왜">안전 안내 제공, 안전 기능 점검</td><td data-label="얼마나">90일</td></tr>
+      <tr><td data-label="언제">위기 신호 감지</td><td data-label="무엇을">감지 단계와 시각(대화 내용은 남기지 않음)</td><td data-label="왜">부글이 답장 말투 조절, 공개 사연 제한, 안전 기능 점검</td><td data-label="얼마나">90일</td></tr>
       <tr><td data-label="언제">사연·댓글·공감</td><td data-label="무엇을">올린 글, 자동 별명, 공감 기록</td><td data-label="왜">커뮤니티 서비스</td><td data-label="얼마나">직접 삭제하거나 탈퇴하면 바로 삭제</td></tr>
       <tr><td data-label="언제">포인트·알림</td><td data-label="무엇을">적립 내역, 알림 내역</td><td data-label="왜">포인트 적립, 소식 알림</td><td data-label="얼마나">탈퇴 시 바로 삭제</td></tr>
       <tr><td data-label="언제">신고·차단</td><td data-label="무엇을">신고 사유와 내용, 차단 목록. 권리침해 신고는 회신용 연락처</td><td data-label="왜">운영 정책 위반 처리</td><td data-label="얼마나">신고는 접수일로부터 1년, 차단 목록은 탈퇴 시 삭제</td></tr>
@@ -207,7 +207,7 @@
       msg.textContent = '처리했어요. 이 주소로 예약이 있었다면 지금 지워졌어요.';
       form.reset();
     } catch (err) {
-      msg.textContent = err.message.startsWith('Failed') ? '연결이 잠깐 끊겼어요. 다시 해 주세요.' : err.message;
+      msg.textContent = err instanceof TypeError ? '연결이 잠깐 끊겼어요. 다시 해 주세요.' : err.message;
     }
   };
 </script>

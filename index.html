@@ -3,19 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>부글부글 · 속이 부글부글 끓는 날</title>
-<meta name="description" content="누구에게도 말하지 못했던 이야기, 오늘은 부글이에게 털어놓고 가. 골목 냄비집 부글부글이 곧 문을 열어요.">
-<meta name="theme-color" content="#FBF7EE">
+<title>부글부글 · 아니 근데 이거 나만 열받아?</title>
+<meta name="description" content="말하면 예민하다 소리 들을까 봐 삼킨 얘기, 골목 냄비집 부글이한테 털고 가. 조언 말고 편들어 주는 곳, 곧 문 열어요.">
+<meta name="theme-color" content="#F6C945">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bugeul.com/">
 <meta property="og:title" content="부글부글 · 냄비집 가오픈">
-<meta property="og:description" content="속이 부글부글 끓는 날, 부글이에게 털어놓고 가. 첫 손님을 모집하고 있어요.">
+<meta property="og:description" content="아니 근데 이거 나만 열받아? 부글이가 먼저 화내 줄게. 첫 손님 받는 중.">
 <meta property="og:image" content="https://bugeul.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="preload" as="image" href="assets/idle.webp">
 </head>
@@ -24,90 +27,166 @@
 
 <header class="top">
   <a href="#" class="brand" aria-label="부글부글"><img src="assets/logo.png" alt="부글부글" width="140" height="54"></a>
-  <span class="soon">COMING SOON</span>
-  <a href="#reserve" class="top-cta">사전예약</a>
+  <span class="soon">가오픈 중</span>
+  <a href="#reserve" class="top-cta">첫 손님 예약</a>
 </header>
 
 <main>
-  <!-- 첫 화면: 가게 앞에서 부글이가 맞아 준다 -->
+  <!-- 첫 화면: 냄비를 끓여 터뜨리는 놀이 -->
   <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">골목 냄비집 · 가오픈</p>
-      <h1>속이 부글부글<br>끓는 날, <em>부글부글.</em></h1>
-      <p class="lead">누구에게도 말하지 못했던 이야기.<br>오늘은 부글이에게 털어놓고 가.</p>
-      <div class="hero-actions">
-        <a href="#reserve" class="btn primary">우리 냄비집 첫 손님 되기</a>
-        <a href="#taste" class="btn ghost">부글이랑 먼저 얘기해 보기</a>
+    <div class="awning" aria-hidden="true"></div>
+    <div class="in">
+      <div class="hero-copy">
+        <p class="eyebrow">골목 끝 냄비집, 곧 문 열어요</p>
+        <h1>아니 근데,<br>이거 나만 열받아?</h1>
+        <p class="lead">꾹 삼킨 얘기, 여기 냄비한테 털고 가.<br>부글이가 <b>먼저</b> 화내 줄게.</p>
+        <a href="#reserve" class="btn dark hero-cta">첫 손님으로 예약하기</a>
       </div>
-    </div>
-    <div class="hero-art">
-      <img class="shop" src="assets/shop.webp" alt="" width="874" height="723">
-      <div class="hero-bubble" id="hero-bubble">왔어? 앉아.<br>오늘 무슨 일 있었는데.</div>
-      <button class="hero-pot" id="hero-pot" type="button" aria-label="부글이 건드려 보기">
-        <img src="assets/idle.webp" alt="" width="280" height="280">
-      </button>
+      <div class="game" id="game">
+        <p class="game-q" id="game-q">오늘은 뭐 때문에 끓었어?</p>
+        <div class="topics" id="topics" role="group" aria-labelledby="game-q"></div>
+        <div class="burner" id="burner">
+          <div class="hero-bubble" id="hero-bubble" aria-live="polite">어 왔어? 어서 와.</div>
+          <div class="fire" data-fire aria-hidden="true"></div>
+          <img id="hero-img" src="assets/idle.webp" alt="" width="280" height="280">
+          <div class="yells" id="yells" aria-hidden="true"></div>
+        </div>
+        <div class="gauge" id="gauge" role="progressbar" aria-label="냄비 온도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <button class="yell" id="yell" type="button">소리 질러!</button>
+        <p class="game-hint" id="game-hint">마구 눌러서 뚜껑을 날려 봐</p>
+      </div>
     </div>
   </section>
 
-  <!-- 가오픈 맛보기: 미리 써 둔 대화로 부글이 반응을 체험 -->
+  <!-- 양은냄비 영상: 첫 장면과 끝 장면이 같아서 이어서 반복된다 -->
+  <section class="film" id="film">
+    <video id="film-video" muted loop playsinline preload="none" poster="assets/pot-film.jpg" aria-label="가스불 위 찌그러진 노란 냄비가 끓어올라 뚜껑이 들썩이는 영상">
+      <source src="assets/pot-film.mp4" type="video/mp4">
+    </video>
+    <div class="film-copy">
+      <h2>참고만 있으면<br>누구라도 넘쳐.</h2>
+      <p>넘치기 전에 들러.</p>
+    </div>
+    <button class="film-toggle" id="film-toggle" type="button">영상 재생</button>
+  </section>
+
+  <!-- 맛보기 대화 -->
   <section id="taste" class="taste">
-    <div class="section-head">
-      <p class="eyebrow">가오픈 맛보기</p>
-      <h2>부글이는 네 얘기를 듣다가<br>너 대신 뚜껑이 들썩여.</h2>
-    </div>
-
-    <div class="chat" id="chat">
-      <div class="chat-top">
-        <img src="assets/favicon.png" alt="" width="28" height="28">
-        <b>부글이</b>
-        <span class="tag">출시 전 예시 대화</span>
-        <button class="reset" id="reset" type="button" hidden>처음부터</button>
+    <div class="in split">
+      <div class="section-head left">
+        <p class="eyebrow">가오픈 맛보기</p>
+        <h2>이제 왜 열받았는지<br>얘기해 봐.</h2>
+        <p class="sub">고치려고 안 하고, 그냥 들어. 화낼 일이면 같이 화내고.</p>
+        <p class="scribble">하나 골라 봐, 얘 듣고 있어</p>
       </div>
-      <div class="stage">
-        <img id="pot" src="assets/idle.webp" alt="부글이" width="280" height="280">
-        <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <div class="chat" id="chat">
+          <div class="chat-top">
+            <img src="assets/favicon.png" alt="" width="28" height="28">
+            <b>부글이</b>
+            <span class="tag">예시 대화</span>
+            <button class="reset" id="reset" type="button" hidden>처음부터</button>
+          </div>
+          <div class="stage">
+            <img id="pot" src="assets/idle.webp" alt="부글이" width="280" height="280">
+            <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="log" id="log" aria-live="polite"></div>
+          <div class="choices" id="choices"></div>
+        </div>
+        <p class="note">미리 써 둔 대화예요. 앱에선 아무 얘기나 내 말로 하면 돼요.</p>
       </div>
-      <div class="log" id="log" aria-live="polite"></div>
-      <div class="choices" id="choices"></div>
     </div>
-    <p class="note">미리 써 둔 예시 대화예요. 앱에서는 어떤 얘기든 자유롭게 할 수 있어요.</p>
   </section>
 
-  <!-- 무엇을 하는 곳인지 세 줄로 -->
-  <section class="how">
-    <div class="section-head">
-      <p class="eyebrow">냄비집 차림표</p>
-      <h2>털고, 담고, 나누면 끝.</h2>
+  <!-- 공감 벽 -->
+  <section id="wall" class="wall">
+    <div class="in">
+      <div class="section-head">
+        <h2>다들 이걸로 끓더라.</h2>
+        <p class="sub">공감 가는 데 꾹 눌러 봐. 부글이가 한마디 해 줌.</p>
+      </div>
     </div>
-    <ol class="menu">
-      <li>
-        <img src="assets/rage.webp" alt="" width="120" height="120" loading="lazy">
-        <div><b>1. 털어놓기</b><p>짜증 난 일, 서운한 일 그냥 말해. 부글이가 같이 화내 주고 끝까지 들어 줘.</p></div>
-      </li>
-      <li>
-        <img src="assets/bowl.webp" alt="" width="120" height="120" loading="lazy">
-        <div><b>2. 사연 한 그릇</b><p>털어놓은 얘기를 순한맛으로 다듬어서 익명 사연 한 그릇으로 담아 줘.</p></div>
-      </li>
-      <li>
-        <img src="assets/ladle.webp" alt="" width="120" height="120" loading="lazy">
-        <div><b>3. 나도 그래</b><p>비슷한 일 겪은 사람들이 "나도 그래" 한 국자씩 얹어 줘. 혼자가 아니란 걸 알게 돼.</p></div>
-      </li>
-    </ol>
+    <div class="notes" id="notes"></div>
+    <button class="btn ghost more-notes" id="more-notes" type="button">썰 더 보기</button>
+    <p class="note">출시 전 예시로 만든 이야기와 숫자예요.</p>
+  </section>
+
+  <!-- 여기서 안 파는 말 -->
+  <section class="versus">
+    <div class="in">
+      <div class="section-head">
+        <h2>"그냥 네가 참아"는<br>안 팔아요.</h2>
+      </div>
+      <div class="vs-list">
+        <div class="vs">
+          <p class="vs-q">팀장이 내 기획안을 자기 거처럼 발표했어</p>
+          <p class="vs-them">그래도 팀 성과잖아, 좋게 생각해</p>
+          <p class="vs-us"><img src="assets/angry.webp" alt="부글이" width="72" height="72" loading="lazy"><span>아니 잠깐만, 그거 네가 밤새 쓴 거잖아. 많이 속상했겠는데.</span></p>
+        </div>
+        <div class="vs">
+          <p class="vs-q">엄마가 또 사촌이랑 비교했어</p>
+          <p class="vs-them">엄마도 다 너 잘되라고 하는 말이야</p>
+          <p class="vs-us"><img src="assets/pat.webp" alt="부글이" width="72" height="72" loading="lazy"><span>에휴, 또 그 얘기 하셨어? 밥도 잘 안 넘어갔겠다.</span></p>
+        </div>
+        <div class="vs">
+          <p class="vs-q">남친이 기념일을 또 까먹었어</p>
+          <p class="vs-them">남자들은 원래 그런 거 잘 몰라</p>
+          <p class="vs-us"><img src="assets/simmer.webp" alt="부글이" width="72" height="72" loading="lazy"><span>헐, 또? 이번엔 기억해 줄 줄 알았을 텐데ㅠ</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 광장 -->
+  <section class="plaza">
+    <div class="in split">
+      <div class="section-head left">
+        <p class="eyebrow">밤에 열리는 광장</p>
+        <h2>혼자 끓지 말고,<br>다 같이 터뜨려.</h2>
+        <p class="sub">모르는 사람들이랑 큰 냄비 하나를 같이 끓여. 100도가 되면 다 같이 뻥. 말 안 걸어도 되고, 이름도 몰라.</p>
+        <button class="btn light" id="plaza-go" type="button">다 같이 소리 질러 보기</button>
+      </div>
+      <div class="square" id="square" role="img" aria-label="작은 냄비들이 불 위의 큰 냄비를 둘러싼 광장 그림">
+        <div class="big"><div class="fire" data-fire></div><img src="assets/uneasy.webp" alt="" width="280" height="280" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 차림표 -->
+  <section class="how">
+    <div class="in split">
+      <img class="shop" src="assets/shop.webp" alt="빨간 차양을 친 골목 냄비집" width="874" height="723" loading="lazy">
+      <div class="board">
+        <h2>차림표</h2>
+        <ol class="menu">
+          <li><p class="row"><b>털어놓기</b><i></i><span>한숨 한 번</span></p><p>정리 안 해도 돼. 생각나는 대로 막 말하면 끝까지 들어.</p></li>
+          <li><p class="row"><b>순한맛 한 그릇</b><i></i><span>용기 조금</span></p><p>이름·회사는 싹 빼고 익명 사연으로 끓여 줘. 올릴지는 네 맘.</p></li>
+          <li><p class="row"><b>나도 그래</b><i></i><span>국자 한 번</span></p><p>비슷한 일 겪은 사람들이 공감을 얹어 줘.</p></li>
+        </ol>
+        <p class="scribble">다 털었으면 대화는 설거지하듯 싹 지우고 가면 돼.</p>
+      </div>
+    </div>
   </section>
 
   <!-- 사전예약 -->
   <section id="reserve" class="reserve">
-    <div class="perk">
-      <img src="assets/first_guest.webp" alt="냄비집 첫 손님 배지" width="208" height="256" loading="lazy">
-      <div>
-        <p class="eyebrow">사전예약 혜택</p>
-        <h2>냄비집 첫 손님</h2>
-        <p>문 열기 전에 와 준 손님에게만 주는 칭호예요. 앱 프로필에 계속 달려 있어요.</p>
+    <div class="awning" aria-hidden="true"></div>
+    <div class="in">
+      <div class="section-head">
+        <h2>문 열면<br>제일 먼저 부를게.</h2>
       </div>
-    </div>
-
+      <div class="ticket">
+        <div class="perk">
+          <img src="assets/first_guest.webp" alt="" width="208" height="256" loading="lazy">
+          <div>
+            <p class="eyebrow">사전예약한 사람만</p>
+            <h3>'냄비집 첫 손님' 칭호</h3>
+            <p>문 열기 전에 와 준 사람한테만 줘요. 앱 프로필에 계속 붙어 있어요.</p>
+          </div>
+        </div>
     <form id="form" class="form" novalidate>
-      <h3>곧 문 열어요. 제일 먼저 불러 줄게.</h3>
+      <h3>어디로 부르면 돼?</h3>
       <label class="field">
         <span>이메일</span>
         <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
@@ -138,14 +217,29 @@
       <button class="btn primary wide" type="submit" id="submit">첫 손님으로 예약하기</button>
     </form>
 
-    <div class="done" id="done" hidden>
-      <img src="assets/clap.webp" alt="" width="200" height="200">
-      <h3>예약 완료! 문 열면 제일 먼저 부를게.</h3>
-      <p>속 끓이는 친구가 있다면 같이 와. 자리 넉넉해.</p>
-      <button class="btn ghost" type="button" id="share">친구한테 알려 주기</button>
+        <div class="done" id="done" tabindex="-1" hidden>
+          <span class="stamp" aria-hidden="true">예약됨</span>
+          <img src="assets/clap.webp" alt="" width="200" height="200">
+          <h3 id="done-title">예약 완료! 자리 맡아 뒀어.</h3>
+          <p>문 열면 적어 준 메일로 부를게. 요즘 같이 속 끓는 친구 있으면 데려와.</p>
+          <button class="btn primary" type="button" id="share">친구한테 링크 보내기</button>
+        </div>
+      </div>
     </div>
   </section>
 </main>
+
+<!-- 냄비가 터지면 나오는 하소연 영수증 -->
+<dialog class="receipt" id="receipt" aria-label="하소연 영수증">
+  <img id="receipt-img" alt="" width="720" height="1080">
+  <div class="receipt-actions">
+    <button class="btn primary wide" type="button" id="receipt-go">문 열면 나도 불러 줘</button>
+    <div class="pair">
+      <button class="btn ghost" type="button" id="receipt-share">영수증 보내기</button>
+      <button class="btn ghost" type="button" id="receipt-again">한 번 더</button>
+    </div>
+  </div>
+</dialog>
 
 <a href="#reserve" class="dock" id="dock">첫 손님으로 예약하기</a>
 
@@ -157,7 +251,6 @@
     <a href="privacy.html#cancel">예약 취소</a>
     <a href="mailto:bugeul@bugeul.com">bugeul@bugeul.com</a>
   </nav>
-  <p class="help">혼자 버티기 힘든 날엔 자살예방 상담전화 109 (24시간)</p>
   <p>© 2026 부글부글</p>
 </footer>
 
