@@ -484,6 +484,7 @@ input[type=email][aria-invalid="true"] { box-shadow: 0 0 0 2px #C62828 inset; }
   .more-notes[hidden] { display: none; }
   .film video { height: min(56.25vw, 88vh); }
   .film::after { background: linear-gradient(90deg, rgba(13, 10, 8, .8), rgba(13, 10, 8, 0) 46%); }
-  .film-copy { left: max(20px, calc((100vw - 1080px) / 2)); right: auto; top: 50%; transform: translateY(-50%); text-align: left; }
-  .film-copy p { font-size: 22px; }
+  .film-copy { left: 4vw; right: auto; top: 50%; transform: translateY(-50%); text-align: left; }
+  .film-copy h2 { font-size: min(3.9vw, 64px); }
+  .film-copy p { font-size: clamp(17px, 1.7vw, 26px); }
 }

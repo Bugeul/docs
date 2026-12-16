@@ -625,7 +625,7 @@
   };
 
   $('share').onclick = async () => {
-    const data = { title: '부글부글', text: '아니 근데 이거 나만 열받아? 부글이한테 털고 가자.', url: new URL('./', location.href).href };
+    const data = { title: '부글부글', text: '아니 근데 이거 나만 열받아? 참지 말고 부글이한테 터뜨려.', url: new URL('./', location.href).href };
     try {
       if (navigator.share) await navigator.share(data);
       else {
